@@ -1,4 +1,12 @@
 import time
+import os
+import pygame
+import random
+
+# initializes the pygame mixer with specific parameters to improve audio playback
+pygame.mixer.pre_init(44100, -16, 2, 2048)
+pygame.init()
+pygame.mixer.init()
 
 # not the real delays for now
 def print_lyrics():
@@ -50,3 +58,24 @@ def print_lyrics():
 
 if __name__ == "__main__":
     print_lyrics()
+    
+def play_music(file_path):
+    pygame.mixer.music.load(file_path)
+    pygame.mixer.music.play()
+    
+def stop_music():
+    pygame.mixer.music.stop()
+    
+
+# def pause_music():
+#     pygame.mixer.music.pause()
+
+# def unpause_music():
+#     pygame.mixer.music.unpause()
+
+# for multiple songs
+def play_song(folder_path):
+    song_name = input("Enter the name of the song you want to play (include the file extension): ")
+    file_path = os.path.join(folder_path, song_name)
+    # if os.path.exists(file_path):
+    
